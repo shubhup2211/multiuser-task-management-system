@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Register</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style_index.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-spacer"></div> 
+
+        <div class="logo-section">
+            <h1 class="main-logo">TaskFlow</h1>
+            <p class="logo-subtext">Multi-User Task Management System</p>
+        </div>
+
+        <!-- Changed text to Login to match UI -->
+        <a href="login.html" class="btn-nav-register">Login</a>
+    </div>
+</nav>
+
+<div class="main-container">
+    <div class="login-card">
+        <!-- Match Register Taglines -->
+        <h2 class="welcome-text">Get Started!</h2>
+        <p class="sub-text">Register to manage your workload better</p>
+
+        <div id="error-message" class="error-box d-none"></div>
+
+        <form id="register-form" onsubmit="event.preventDefault();">
+            <!-- Added Name Field -->
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter Name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="Enter Email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Enter Password" required>
+            </div>
+
+            <!-- Button calls register() -->
+            <button type="button" id="register-btn" class="btn-login" onclick="register()">Register</button>
+        </form>
+
+        <div class="footer-text">
+            <p>Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+function register() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    if(!name || !email || !password) {
+        alert("Please fill in all fields");
+        return;
+    }
+
+    fetch("http://localhost:3000/register", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+        name: name,
+        email: email,
+        password: password
+    })
+})
+.then(async res => {
+
+    const message = await res.text();
+
+    if(res.ok){
+        alert("Registration Successful!");
+        window.location.href = "login.html";
+    } else {
+        alert(message);
+    }
+})
+.catch(err => {
+    console.error(err);
+    alert("Error connecting to server");
+});
+}
+</script>
+
+</body>
+</html>

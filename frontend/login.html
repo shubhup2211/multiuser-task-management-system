@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Login</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style_index.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Empty div to balance the flexbox and keep logo centered -->
+        <div class="nav-spacer"></div> 
+
+        <div class="logo-section">
+            <h1 class="main-logo">TaskFlow</h1>
+            <p class="logo-subtext">Multi-User Task Management System</p>
+        </div>
+
+        <a href="register.html" class="btn-nav-register">Register </a>
+    </div>
+</nav>
+
+    <div class="main-container">
+        <div class="login-card">
+            <h2 class="welcome-text">Welcome Back!</h2>
+            <p class="sub-text">Login to manage your tasks efficiently</p>
+
+            <div id="error-message" class="error-box d-none"></div>
+
+            <form id="login-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" placeholder="Enter Email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" placeholder="Enter Password" required>
+                </div>
+
+                <button type="button" id="login-btn" class="btn-login" onclick="login()">Login</button>
+            </form>
+
+            <div class="footer-text">
+                <p>Don't have an account? <a href="register.html">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            fetch("http://localhost:3000/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email, password: password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.message === "Login successful") {
+                    alert("Login Successful!");
+                    localStorage.setItem("user", JSON.stringify(data.user));
+                    window.location.href = "index.html";
+                } else {
+                    const errorBox = document.getElementById("error-message");
+                    errorBox.innerText = "Invalid credentials";
+                    errorBox.classList.remove("d-none");
+                }
+            })
+            .catch(err => console.error(err));
+        }
+    </script>
+</body>
+</html>

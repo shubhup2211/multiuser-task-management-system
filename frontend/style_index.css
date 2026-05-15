@@ -1,0 +1,255 @@
+/* 1. GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* Assumes background.jpg is one folder up */
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+/* 2. NAVIGATION BAR */
+.navbar {
+    padding: 15px 50px; /* Matched spacing */
+    width: 100%;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between; /* Spreads the three parts out */
+    align-items: center;
+    padding: 20px 50px;
+}
+
+.nav-spacer {
+    width: 100px; /* Adjust this to match your button width */
+}
+
+.main-logo {
+    font-size: 50px; /* Large header as seen in image */
+    color: white;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    flex: 1; /* Helps with alignment */
+}
+
+.logo-subtext {
+    font-size: 14px;
+    color: white;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.logo-section {
+    text-align: center;
+    flex: 1; /* Allows the logo section to grow and center itself */
+}
+
+.nav-links {
+    flex: 2;
+    text-align: center;
+    padding-right: 17%;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;        /* Spacing between buttons */
+    padding: 10px 20px;    /* Makes the clickable area bigger */
+    border-radius: 5px;    /* Rounded corners */
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease; /* Smooth animation */
+}
+
+/* Hover Effect: Adds a dark background */
+.nav-links a:hover {
+    background-color: rgba(117, 63, 34, 0.812); /* Semi-transparent black */
+    color: #fff;
+}
+
+/* The Top Right Register Button */
+.btn-nav-register {
+    background-color: white;  /* Rust/Orange button */
+    color: #a65e36;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 100px;
+    text-align: center;
+    transition: background 0.3s;
+    flex: 0; /* Prevents stretching */
+}
+
+.btn-nav-register:hover {
+    background-color: #a65e36;
+    color: white;
+}
+
+/* 3. CENTERED LAYOUT */
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 60px; /* Slight lift like screenshot */
+}
+
+/* 4. LOGIN CARD DESIGN */
+.login-card {
+    background-color: #ffffff; /* Pure white card */
+    width: 475px; /* Slightly wider */
+    padding: 25px 40px;
+    margin-top: -5px;
+    border-radius: 35px; /* Very rounded corners */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    text-align: center;
+    border: 3px solid #a65e36;
+}
+
+/* Title Styles */
+.welcome-text {
+    color: #a65e36; /* The specific rust color */
+    margin-bottom: 4px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.sub-text {
+    color: #c47c52; /* Lighter orange/brown */
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* 5. FORM ELEMENTS */
+.form-group {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+/* The Input Fields (Matched to screenshot) */
+input {
+    width: 100%;
+    padding: 15px;
+    border: none; /* Removed border */
+    border-radius: 10px; /* Soft rounded corners */
+    background-color: #f0ece6; /* The light beige background */
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #555;
+    outline: none;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+input:focus {
+    box-shadow: 0 0 0 2px #a65e36; /* Focus ring */
+    background-color: #fff;
+}
+
+/* 6. LOGIN BUTTON */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background-color: #a65e36; /* Darker rust */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+    box-shadow: 0 4px 6px rgba(166, 94, 54, 0.2);
+}
+
+.btn-login:hover {
+    background-color: #8c4b28;
+}
+
+/* 7. FOOTER LINKS */
+.footer-text {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #666;
+}
+
+.footer-text a {
+    color: #007bff; /* Standard blue link */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+/* 8. UTILITIES */
+.error-box {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.d-none {
+    display: none !important;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .login-card {
+        width: 90%;
+        padding: 30px;
+    }
+    
+    .nav-links {
+        display: none; /* Hide menu links on mobile */
+    }
+    
+    .btn-nav-register {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+    
+    .navbar {
+        padding: 20px;
+    }
+}

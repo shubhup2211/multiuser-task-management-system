@@ -1,0 +1,204 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    /* Uses your background from the login/register screens */
+    background-image: url('background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER STYLE */
+header {
+    padding: 30px;
+    text-align: center;
+    color: white;
+    position: relative;
+    flex-shrink: 0;
+}
+
+header h1 { font-size: 3rem; font-weight: 700; margin-bottom: 5px; }
+header p { font-size: 1.1rem; font-weight: 500; opacity: 0.9; }
+
+.btn-logout {
+    position: absolute;
+    right: 40px;
+    top: 40px;
+    background-color: white;
+    color: #a65e36;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-logout:hover {
+    background-color: #a65e36;
+    color: white;
+}
+
+/* MAIN LAYOUT */
+.container {
+    display: flex;
+    width: 95%;
+    margin: 10px auto 30px auto;
+    gap: 30px;
+    flex: 1;
+    min-height: 0; /* Important for table scrolling */
+}
+
+/* CARD DESIGN */
+.card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.card-header {
+    background-color: #a65e36; /* The specific UI brown */
+    padding: 15px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.card-body {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* PANELS */
+.left-panel { flex: 0 0 350px; }
+.right-panel { flex: 1; }
+
+/* FORM ELEMENTS */
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 4px; font-size: 16px ; font-weight: 600; color: #333; }
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-family: inherit;
+}
+
+textarea {
+    height: 60px !important;
+    min-height: 60px;
+    padding: 8px 12px;
+    resize: none; 
+}
+
+.btn-primary {
+    background-color: #a65e36;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover { background-color: #8c4b28; }
+
+/* TABLE & CONTROLS */
+.list-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.table-container {
+    position: relative;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th {
+    position: sticky;
+    top: 0;
+    background-color: #ffffff; /* Must have a background to hide rows sliding under */
+    z-index: 10;
+    text-align: left;
+    padding: 15px 12px;
+    color: #6b7280;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: none; 
+    box-shadow: inset 0 -2px 0 0 #e5e7eb; 
+}
+
+td { padding: 15px; border-bottom: 2px solid #f0f0f0; font-size: 0.9rem; }
+
+/* STATUS BADGES */
+.badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.badge.pending { color: #d97706; background-color: #fffbeb; border: 1px solid #fcd34d; }
+.badge.completed { color: #059669; background-color: #ecfdf5; border: 1px solid #6ee7b7; }
+
+/* --- Action Buttons inside Table --- */
+.actions { 
+    display: flex; 
+    gap: 8px; 
+    justify-content: center; /* Optional: centers buttons in the cell */
+}
+
+.btn-icon {
+    background: white; 
+    border: 1px solid #e5e7eb; 
+    cursor: pointer;
+    padding: 6px 10px; /* Slightly wider for better clicking */
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover { 
+    background-color: #f3f4f6; 
+    border-color: #6b7280;
+    color: #5a5a5a;
+}
+
+/* Specific styling for the Delete button hover */
+.btn-icon.delete:hover { 
+    background-color: #fee2e2; 
+    border-color: #fe9090; 
+    color: #dc2626; 
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .container { flex-direction: column; overflow-y: auto; height: auto; }
+    body { height: auto; overflow: auto; }
+    .left-panel { flex: none; width: 100%; }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Dashboard</title>
+    <!-- Correct font for the theme -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const user = localStorage.getItem("user");
+        if (!user) {
+            alert("Please login first");
+            window.location.href = "login.html";
+            return;
+        }
+    });
+</script>
+<script src="script.js"></script>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>TaskFlow</h1>
+            <p>Welcome, User</p> <!-- Matches 'Welcome, User' in screenshot -->
+        </div>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+    </header>
+
+    <div class="container">
+        <!-- LEFT PANEL: ADD TASK -->
+        <div class="card left-panel">
+            <div class="card-header">Add Task</div>
+            <div class="card-body">
+                <form id="add-task-form">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" placeholder="Enter task title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="desc">Description</label>
+                        <textarea id="desc" rows="5" placeholder="Enter task description" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="1">Others</option>
+                            <option value="2">Development</option>
+                            <option value="3">Design</option>
+                            <option value="4">Testing</option>
+                        </select>
+                    </div>
+
+
+                    <!-- Button class remains btn-primary to match your logic -->
+                    <button type="button" class="btn-primary" id="add-task-btn">Add Task</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: TASK LIST -->
+        <div class="card right-panel">
+            <div class="card-header">Task List</div>
+            <div class="card-body">
+
+                <div class="list-controls">
+                    <input type="text" placeholder="Search by title" class="search-input" id="search-bar">
+                    <select class="filter-select" id="filter-status">
+                        <option value="all">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                    <select class="filter-select" id="filter-category">
+                        <option value="all">All Categories</option>
+                        <option value="Others">Others</option>
+                        <option value="Development">Development</option>
+                        <option value="Design">Design</option>
+                        <option value="Testing">Testing</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table id="task-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 8%;">ID</th>
+                                <th style="width: 22%;">TITLE</th>
+                                <th style="width: 35%;">DESCRIPTION</th>
+                                <th style="width: 12%;">STATUS</th>
+                                <th style="width: 13%;">CREATED DATE</th>
+                                <th style="width: 10%;">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="task-body">
+                            <!-- Logic in script.js will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
